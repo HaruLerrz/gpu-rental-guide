@@ -129,7 +129,7 @@ footer li{margin:4px 0}
 
 <section id="calc" aria-labelledby="calc-h">
   <h2 id="calc-h">月成本試算器</h2>
-  <p class="note">Modal 已扣每月 US$30 點數，顯示實付；月租不隨時數變。</p>
+  <p class="note">Modal 已扣點數，顯示實付；月租不隨時數變。</p>
   <div class="panel">
     <div class="controls" style="justify-content:space-between">
       <label for="hours" style="color:var(--muted);font-size:14px">每月使用時數</label>
@@ -269,8 +269,8 @@ footer li{margin:4px 0}
   <h2 id="fix-h">價格陷阱</h2>
     <ol class="fix">
     <li><b>GPU Mart 廣告價是綁約價。</b>5060 廣告 US$85、月繳約 US$99；A4000 廣告 US$119、月繳約 US$149；Express US$11.60 續約約 US$29。</li>
-    <li><b>Oracle Always Free 已縮小。</b>2026-06-15 起 2 OCPU／12GB（舊資料寫 4／24）；無 GPU、閒置可能被回收、需信用卡驗證。</li>
-    <li><b>Modal 點數邊界。</b>點數用完後超額按秒計費；CPU／記憶體另計；Model API token 費不含在點數內。</li>
+    <li><b>Oracle Always Free 免費規格已縮小。</b>無 GPU、閒置可能被回收、需信用卡驗證。</li>
+    <li><b>Modal 點數邊界。</b>CPU／記憶體另計；Model API token 費不含在點數內。</li>
     <li><b>台灣逐時門檻。</b>AiPowerHub 需審核、不能線上儲值；iGPU.tw 查核時全滿、僅國泰世華卡、不足 1 小時以 1 小時計。</li>
     <li><b>造序最低價不是台灣機房。</b>4090 NT$15/hr 是經濟型（海外／共用），台灣專用型 NT$19–21/hr；價格浮動。</li>
   </ol>
@@ -503,7 +503,7 @@ var FREE=[
  {name:"Hugging Face ZeroGPU",jobs:["F"],notfit:"不適合 B 訓練與 D 常駐",quota:"每日 5 分鐘",tags:["demo"],deploy:"按需啟動，僅 Gradio",limit:"未登入 2 分鐘、PRO 每日 40 分鐘；後端約 48GB 切分",src:"https://huggingface.co/docs/hub/spaces-zerogpu"},
  {name:"Lightning AI",jobs:["A","B"],notfit:"不適合 C、D、H",quota:"免費點數不確定",tags:["train","api"],deploy:"有條件",limit:"價格頁未列額度，申請前確認；免費 CPU 每 4 小時需重啟",src:"https://lightning.ai/pricing"},
  {name:"Paperspace Gradient",jobs:["A","B"],notfit:"不適合 C、D、H",quota:"免費 M4000 8GB",tags:["train"],deploy:"不行",limit:"單次最長 6 小時、專案公開；Pro US$8/月解鎖更多卡型",src:"https://paperspace.com"},
- {name:"Saturn Cloud",jobs:["A","B"],notfit:"不適合 C、D、H（免費限制未公開）",quota:"US$5 起始點數",tags:["train","api"],deploy:"有條件",limit:"T4 約 US$0.53/hr；免費限制未公開",src:"https://saturncloud.io"},
+ {name:"Saturn Cloud",jobs:["A","B"],notfit:"不適合 C、D、H",quota:"US$5 起始點數",tags:["train","api"],deploy:"有條件",limit:"T4 約 US$0.53/hr；免費限制未公開",src:"https://saturncloud.io"},
  {name:"Oracle Cloud",jobs:["D"],notfit:"無 GPU，不適合 B、C、E",quota:"Always Free（無 GPU）",tags:["bot"],deploy:"可以，24 小時 CPU",limit:"2 OCPU／12GB",src:"https://www.oracle.com/tw/cloud/free/"}
 ];
 function renderFree(){
