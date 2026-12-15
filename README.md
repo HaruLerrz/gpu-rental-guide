@@ -18,7 +18,7 @@
 
 ## 版本紀錄
 
-Muse 分享版與 GitHub 版可能不同步。原始 v1～v11 均保留於 Git 歷史，可由下列固定 commit 查閱當時的 HTML。後續以 Git commit 管理版本，正式發布可使用 Git tag。
+Muse 分享版與 GitHub 版可能不同步。v1～v12 均保留於 Git 歷史，可由下列固定 commit 查閱當時的 HTML。後續以 Git commit 管理版本，正式發布可使用 Git tag。
 
 | 版本 | 原始版本 | 內容 |
 |---|---|---|
@@ -33,6 +33,9 @@ Muse 分享版與 GitHub 版可能不同步。原始 v1～v11 均保留於 Git �
 | v9 | [`613a8b5`](https://github.com/HaruLerrz/gpu-rental-guide/blob/613a8b5c36b47f5f13ede6ff00a33fd11b844653/index.html) | 重複資訊去重 |
 | v10 | [`6e3c675`](https://github.com/HaruLerrz/gpu-rental-guide/blob/6e3c6756630248b6314079443764afd281decab6/index.html) | 最後四處去重 |
 | v11 | [`19da2d5`](https://github.com/HaruLerrz/gpu-rental-guide/blob/19da2d53779daa15729205b1df4c44764b331272/index.html) | Modal 成本、分類與篩選、匯率驗證、手機版及來源連結改善 |
+| v12 | [`ae6dece`](https://github.com/HaruLerrz/gpu-rental-guide/blob/ae6dece3a13fd44195ac8bfdf3850423962c4576/index.html) | 修正窄螢幕卡片網格的最小欄寬 |
+
+v12 來源：Muse commit `9dc46d28e1efb780a9d77fae14b4127137cb9f5b`；原始 HTML blob `935607d0cf45bf014fc5dd2f1f136ec1d0bd4538`。Muse v11 的原始 commit 與本庫匯入 commit 不同，但 HTML blob 一致；本次接續 GitHub 歷史並保留專案頁尾連結。
 
 ## 授權與來源
 
