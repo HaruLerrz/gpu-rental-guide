@@ -63,7 +63,12 @@ label.ctl input[type=number]{width:64px;background:var(--panel2);border:1px soli
 .tag{display:inline-block;font-size:11px;line-height:1.5;padding:0 7px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);vertical-align:2px;margin-left:6px;white-space:nowrap}
 .tag.tw{color:var(--cyan);border-color:#23454c}.tag.free{color:var(--green);border-color:#1f4030}
 .tag.warn{color:var(--amber);border-color:#4a3a17}
+.tag.type{color:#b9c2ff;border-color:#343a63;background:#14172a}
 .tag.job{color:var(--accent);border-color:var(--accent-dim);margin:2px 4px 2px 0}
+.type-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.type-tags .tag{margin-left:0}
+.provider-note{margin:10px 0 0;color:var(--muted);font-size:14px;max-width:62em}
+.provider-note b{color:var(--text)}
 .jobline{grid-column:1/-1;font-size:13px;color:var(--muted)}
 .jobline .notfit{color:var(--amber)}
 .rec-list{margin:8px 0 0;padding-left:1.4em;color:var(--muted)}
@@ -128,7 +133,7 @@ footer li{margin:4px 0}
 
 <section id="calc" aria-labelledby="calc-h">
   <h2 id="calc-h">月成本試算器</h2>
-  <p class="note">拖動時數，所有方案即時重算並依月成本排序。Modal 已扣每月 US$30 點數，顯示的是<b>實付</b>；GPU Mart、TAKI、戰國策月租是固定月租，不隨時數變。標「可中斷／市場制」的是便宜但可能被踢或價格浮動的方案，預設顯示，可用開關隱藏。</p>
+  <p class="note">拖動時數，所有方案即時重算並依月成本排序。Modal 已扣每月 US$30 點數，顯示的是<b>實付</b>；GPU Mart、TAKI、戰國策月租是固定月租，不隨時數變。標「可中斷／市場制」的是便宜但可能被踢或價格浮動的方案，預設顯示，可用開關隱藏。供應商類型可切換市場制、正規雲、Serverless、台灣逐時、月租常駐與免費額度，不限 RunPod。</p>
   <div class="panel">
     <div class="controls" style="justify-content:space-between">
       <label for="hours" style="color:var(--muted);font-size:14px">每月使用時數</label>
@@ -154,6 +159,19 @@ footer li{margin:4px 0}
       <span class="seg" role="group" aria-label="RunPod 方案">
         <button id="rpComm" aria-pressed="true">RunPod Community</button>
         <button id="rpSecure" aria-pressed="false">RunPod Secure</button>
+      </span>
+    </div>
+    <p class="provider-note"><b>Community／Secure 是 RunPod 自己的分級名，不是所有廠商共用的選項。</b>其他廠商用不同名字分同樣的事：Vast 分 On-demand／Interruptible、Salad 分優先級、Hyperstack／Verda 分 On-demand／Spot、Modal／Beam 則是 Serverless 按需啟動。下方可用「供應商類型」篩選非 RunPod 方案；可計價的分級已列成獨立方案列比較。</p>
+    <div class="controls" style="margin-top:10px">
+      <span style="font-size:13px;color:var(--muted)">供應商類型</span>
+      <span class="chiprow" id="providerFilter" role="group" aria-label="供應商類型篩選">
+        <button class="chip" data-provider="all" aria-pressed="true">全部</button>
+        <button class="chip" data-provider="market" aria-pressed="false" title="RunPod Community、Vast、Clore、Akash、io.net、Theta、TensorDock">市場制平台</button>
+        <button class="chip" data-provider="cloud" aria-pressed="false" title="RunPod Secure、Lambda、Hyperstack、Verda、Nebius、Vultr">正規雲</button>
+        <button class="chip" data-provider="serverless" aria-pressed="false" title="Modal、Beam、Novita、Salad">Serverless 按需</button>
+        <button class="chip" data-provider="taiwan" aria-pressed="false" title="AiPowerHub、GPUtw.ai、造序、iGPU.tw、Glows.ai">台灣逐時</button>
+        <button class="chip" data-provider="monthly" aria-pressed="false" title="GPU Mart、TAKI、戰國策">月租常駐</button>
+        <button class="chip" data-provider="free" aria-pressed="false" title="Modal 免費點數；Notebook 等免費方案見下方免費方案比較">免費額度</button>
       </span>
     </div>
     <details class="rp-note">
@@ -196,6 +214,7 @@ footer li{margin:4px 0}
       <label class="toggle"><input type="checkbox" id="hideRisk">隱藏可中斷／市場制</label>
     </div>
 
+    <p class="meta" id="resultMeta" style="margin:14px 0 0" aria-live="polite"></p>
     <div class="rows" id="rows" aria-live="polite"></div>
     <p class="meta" style="margin-top:12px">Modal 實付未含 CPU／記憶體另計費用，點數不涵蓋 Model API token 費。RunPod 不含額外磁碟、流量與稅金。台灣方案含稅與否依各家頁面；造序 ZaoSeq 最低價是經濟型（海外／共用實體 GPU）起價，台灣專用型較貴（4090 NT$19–21/hr），價格隨供需浮動。GPUtw.ai 為 2026-11 公開區間下限（業者自述、未實測）。Clore、Akash、Novita Spot、Salad 為市場／可中斷價，實際成交與可用性浮動。iGPU.tw 不足 1 小時以 1 小時計。</p>
   </div>
@@ -210,34 +229,35 @@ footer li{margin:4px 0}
 
 <section aria-labelledby="sites-h">
   <h2 id="sites-h">還有這些網站：主要供應商總覽</h2>
-  <p class="note">不只兩家，但也不是全球全部：這是主要可租方案總覽。依型態分類，每家一句話定位＋適合工作標籤（可用上方試算器的 A–H 篩選同步過濾本表）；可計價的都已進試算器排序，免費的在下一區有詳細卡片。全球數百家小型主機商無法全列，未列的以 Vast／Clore／Akash 等市場制平台代表。</p>
+  <p class="note">不只兩家，但也不是全球全部：這是主要可租方案總覽。依型態分類，每家一句話定位＋供應商類型標籤＋適合工作標籤（可用上方試算器的 A–H 篩選同步過濾本表，供應商類型標籤可對照試算器篩選）；可計價的都已進試算器排序，免費的在下一區有詳細卡片。全球數百家小型主機商無法全列，未列的以 Vast／Clore／Akash 等市場制平台代表。</p>
   <table>
     <thead><tr><th scope="col">分類</th><th scope="col">網站</th><th scope="col">一句話定位</th></tr></thead>
     <tbody>
-      <tr data-jobs="BCEH" data-not="不適合 D 長期常駐（逐時計費，用滿整月比月租貴）"><td>台灣逐時</td><td><a href="https://twgpu.com" rel="noopener">AiPowerHub</a></td><td>3090 NT$9/hr 全台最便宜，需申請審核、暫不能線上儲值。</td></tr>
-      <tr data-jobs="BCEH" data-not="不適合 D 長期常駐（逐時計費）"><td>台灣逐時</td><td><a href="https://gputw.ai/pricing" rel="noopener">GPUtw.ai</a></td><td>台灣 5+ 機房、按秒、電子發票、整台獨享；4090 NT$13–23/hr（2026-11 業者自述區間，未實測）。</td></tr>
-      <tr data-jobs="BCEGH" data-not="經濟型不適合 H（海外／共用）；台灣專用型才適合 H"><td>台灣逐時</td><td><a href="https://compute.zaoseq.com" rel="noopener">造序 ZaoSeq</a></td><td>經濟型（海外／共用）便宜、台灣專用型 4090 NT$19–21/hr，價格浮動，選配置時看清機房。</td></tr>
-      <tr data-jobs="BCEH" data-not="不適合 D 長期常駐（逐時計費、可用量少）"><td>台灣逐時</td><td><a href="https://igpu.tw" rel="noopener">iGPU.tw</a></td><td>台灣實體整機，5070 Ti NT$20/hr；查核時全滿、僅國泰世華卡。</td></tr>
-      <tr data-jobs="BCEH" data-not="不適合 D 長期常駐（逐時計費）"><td>台灣逐時</td><td><a href="https://glows.ai" rel="noopener">Glows.ai</a></td><td>台灣機房（H100 在日本）、按秒、美元 Credit；4090 US$0.49/hr（2026-11-08 列表）。</td></tr>
-      <tr data-jobs="CDH" data-not="不適合 G 批次彈性（固定月租、不能隨用隨停）"><td>台灣月租</td><td><a href="https://taki.com.tw" rel="noopener">TAKI</a></td><td>4090 單卡 NT$13,800/月起（16 Core／64GB），適合 24 小時常駐比價。</td></tr>
-      <tr data-jobs="CDH" data-not="不適合 A 學習與 G 批次（企業向、價格偏高）"><td>台灣月租</td><td><a href="https://nss.com.tw/gpu" rel="noopener">戰國策 NSS</a></td><td>H100 企業向月租，MIG 1/4 卡 NT$15,000/月起、單卡 NT$50,000/月起，含電與頻寬、統編發票，價格偏高僅供對照。</td></tr>
-      <tr data-jobs="BH" data-not="不適合個人快速開通（學研申請、價格需洽詢）"><td>台灣學研</td><td>國網中心 TWCC／台智雲</td><td>學研向，個人申請與價格需洽詢，無公開個人價，不進試算。</td></tr>
-      <tr data-jobs="GE" data-not="明確不適合 C 推論 API 與 D Bot 常駐（可中斷）"><td>國際市場制</td><td><a href="https://salad.com" rel="noopener">SaladCloud</a></td><td>4090 可中斷 US$0.16/hr 全場最便宜，消費級節點隨時被踢，只適合可重啟批次。</td></tr>
-      <tr data-jobs="CEG" data-not="不適合 D Bot 常駐與 H 長期穩定服務"><td>國際市場制</td><td><a href="https://novita.ai" rel="noopener">Novita AI</a></td><td>4090 Spot 約 US$0.18、On-demand 約 US$0.33/hr，按秒計費。</td></tr>
-      <tr data-jobs="BCEG" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://clore.ai" rel="noopener">Clore.ai</a></td><td>市場制 4090 約 US$0.20–0.52/hr 浮動，另有平台費，主機品質參差。</td></tr>
-      <tr data-jobs="BCEG" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://akash.network" rel="noopener">Akash Network</a></td><td>去中心化競價，4090 加權平均約 US$0.34/hr，部署較工程向。</td></tr>
-      <tr data-jobs="BCEG" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://vast.ai" rel="noopener">Vast.ai</a>／<a href="https://www.runpod.io/pricing" rel="noopener">RunPod Community</a></td><td>社群主機市場，3090 約 US$0.22/hr 起，可靠性低於正規雲。</td></tr>
-      <tr data-jobs="BCFG" data-not="不適合 D Bot 常駐（冷啟動、按需啟動）"><td>國際正規雲</td><td><a href="https://modal.com/pricing" rel="noopener">Modal</a></td><td>Serverless 按需 GPU＋每月 US$30 點數，零成本架模型 API 首選。</td></tr>
-      <tr data-jobs="BCH" data-not="不適合 G 低價批次（正規雲價格較高）"><td>國際正規雲</td><td><a href="https://lambda.ai" rel="noopener">Lambda</a></td><td>正規雲、穩定，Quadro RTX 6000 US$0.69/hr 起，價格較高當對照組。</td></tr>
-      <tr data-jobs="CDH" data-not="不適合 G 批次彈性（固定月租、綁約價要注意）"><td>國際正規雲</td><td><a href="https://www.gpu-mart.com/gpu-vps" rel="noopener">GPU Mart</a></td><td>固定月租 GPU VPS，廣告價需綁約，月繳價進試算。</td></tr>
-      <tr data-jobs="AB" data-not="不適合 C、D、H（Notebook 工作階段會中斷）"><td>免費 Notebook</td><td><a href="https://www.kaggle.com" rel="noopener">Kaggle</a>／<a href="https://colab.research.google.com" rel="noopener">Colab</a></td><td>學訓練用；Kaggle 每週約 30 小時最能規劃，Colab 額度不保證。</td></tr>
-      <tr data-jobs="AB" data-not="不適合 C、D、H（免費專案公開、單次 6 小時）"><td>免費 Notebook</td><td><a href="https://paperspace.com" rel="noopener">Paperspace Gradient</a></td><td>免費 M4000 8GB、單次最長 6 小時、專案公開；Pro US$8/月解鎖更多免費卡型。</td></tr>
-      <tr data-jobs="AB" data-not="不適合 C、D、H（免費限制未公開）"><td>免費／便宜</td><td><a href="https://saturncloud.io" rel="noopener">Saturn Cloud</a></td><td>US$5 起始點數、T4 約 US$0.53/hr，免費方案限制未公開，標不確定。</td></tr>
-      <tr data-jobs="F" data-not="不適合 B 訓練與 D 常駐（每日額度以分鐘計）"><td>免費／便宜</td><td><a href="https://huggingface.co/docs/hub/spaces-zerogpu" rel="noopener">HF ZeroGPU</a>／<a href="https://lightning.ai/pricing" rel="noopener">Lightning AI</a></td><td>ZeroGPU 做 Gradio 展示；Lightning 免費點數不確定，申請前確認。</td></tr>
-      <tr data-jobs="CFG" data-not="不適合 D Bot 常駐（Serverless 冷啟動）；CPU／RAM 另計"><td>國際正規雲</td><td><a href="https://beam.cloud/pricing" rel="noopener">Beam</a></td><td>Serverless 4090 US$0.69/hr（GPU only，CPU／RAM 另計，4vCPU＋16GiB 合計約 US$1.77/hr，2026-12 查核）。</td></tr>
-      <tr data-jobs="BCEG" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://www.thetacloud.com" rel="noopener">Theta EdgeCloud</a>／io.net</td><td>去中心化／市場制：Theta 4090 約 US$0.26/hr（官方頁，2026-12）；io.net 4090 約 US$0.25–0.30（聚合資料，官方價頁曾 404，未驗證）。</td></tr>
-      <tr data-jobs="BCH" data-not="不適合 G 低價批次（正規雲價格較高）"><td>國際正規雲</td><td><a href="https://hyperstack.cloud" rel="noopener">Hyperstack</a>／Verda／Nebius／Vultr</td><td>正規雲對照組：Hyperstack A6000 48GB US$0.50、Spot US$0.40、A100 80GB 約 US$1.35–1.40（2026-10～12）；Verda A6000 約 US$0.74–0.95、Spot 約半價、A100 80GB 約 US$2.02（2026-10-16，歐洲機房、歐元計價為主）。</td></tr>
-      <tr data-jobs="AC" data-not="不適合 B 大規模訓練與 H 對外服務（需自有顯卡、家用網路）"><td>本機</td><td>本機 Ollama</td><td>零月費，但需自有顯卡；VRAM 決定能跑的模型規模。</td></tr>
+      <tr data-jobs="BCEH" data-provider="taiwan" data-not="不適合 D 長期常駐（逐時計費，用滿整月比月租貴）"><td>台灣逐時</td><td><a href="https://twgpu.com" rel="noopener">AiPowerHub</a></td><td>3090 NT$9/hr 全台最便宜，需申請審核、暫不能線上儲值。</td></tr>
+      <tr data-jobs="BCEH" data-provider="taiwan" data-not="不適合 D 長期常駐（逐時計費）"><td>台灣逐時</td><td><a href="https://gputw.ai/pricing" rel="noopener">GPUtw.ai</a></td><td>台灣 5+ 機房、按秒、電子發票、整台獨享；4090 NT$13–23/hr（2026-11 業者自述區間，未實測）。</td></tr>
+      <tr data-jobs="BCEGH" data-provider="taiwan" data-not="經濟型不適合 H（海外／共用）；台灣專用型才適合 H"><td>台灣逐時</td><td><a href="https://compute.zaoseq.com" rel="noopener">造序 ZaoSeq</a></td><td>經濟型（海外／共用）便宜、台灣專用型 4090 NT$19–21/hr，價格浮動，選配置時看清機房。</td></tr>
+      <tr data-jobs="BCEH" data-provider="taiwan" data-not="不適合 D 長期常駐（逐時計費、可用量少）"><td>台灣逐時</td><td><a href="https://igpu.tw" rel="noopener">iGPU.tw</a></td><td>台灣實體整機，5070 Ti NT$20/hr；查核時全滿、僅國泰世華卡。</td></tr>
+      <tr data-jobs="BCEH" data-provider="taiwan" data-not="不適合 D 長期常駐（逐時計費）"><td>台灣逐時</td><td><a href="https://glows.ai" rel="noopener">Glows.ai</a></td><td>台灣機房（H100 在日本）、按秒、美元 Credit；4090 US$0.49/hr（2026-11-08 列表）。</td></tr>
+      <tr data-jobs="CDH" data-provider="monthly" data-not="不適合 G 批次彈性（固定月租、不能隨用隨停）"><td>台灣月租</td><td><a href="https://taki.com.tw" rel="noopener">TAKI</a></td><td>4090 單卡 NT$13,800/月起（16 Core／64GB），適合 24 小時常駐比價。</td></tr>
+      <tr data-jobs="CDH" data-provider="monthly" data-not="不適合 A 學習與 G 批次（企業向、價格偏高）"><td>台灣月租</td><td><a href="https://nss.com.tw/gpu" rel="noopener">戰國策 NSS</a></td><td>H100 企業向月租，MIG 1/4 卡 NT$15,000/月起、單卡 NT$50,000/月起，含電與頻寬、統編發票，價格偏高僅供對照。</td></tr>
+      <tr data-jobs="BH" data-provider="academic" data-not="不適合個人快速開通（學研申請、價格需洽詢）"><td>台灣學研</td><td>國網中心 TWCC／台智雲</td><td>學研向，個人申請與價格需洽詢，無公開個人價，不進試算。</td></tr>
+      <tr data-jobs="GE" data-provider="serverless" data-not="明確不適合 C 推論 API 與 D Bot 常駐（可中斷）"><td>國際市場制</td><td><a href="https://salad.com" rel="noopener">SaladCloud</a></td><td>4090 可中斷 US$0.16/hr 全場最便宜，消費級節點隨時被踢，只適合可重啟批次。</td></tr>
+      <tr data-jobs="CEG" data-provider="serverless" data-not="不適合 D Bot 常駐與 H 長期穩定服務"><td>國際市場制</td><td><a href="https://novita.ai" rel="noopener">Novita AI</a></td><td>4090 Spot 約 US$0.18、On-demand 約 US$0.33/hr，按秒計費。</td></tr>
+      <tr data-jobs="BCEG" data-provider="market" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://clore.ai" rel="noopener">Clore.ai</a></td><td>市場制 4090 約 US$0.20–0.52/hr 浮動，另有平台費，主機品質參差。</td></tr>
+      <tr data-jobs="BCEG" data-provider="market" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://akash.network" rel="noopener">Akash Network</a></td><td>去中心化競價，4090 加權平均約 US$0.34/hr，部署較工程向。</td></tr>
+      <tr data-jobs="BCEG" data-provider="market,cloud" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制／正規雲</td><td><a href="https://vast.ai" rel="noopener">Vast.ai</a>／<a href="https://www.runpod.io/pricing" rel="noopener">RunPod</a></td><td>Vast 與 RunPod Community 是社群主機市場，3090 約 US$0.22/hr 起，可靠性低於正規雲；RunPod Secure 屬正規雲，價格在試算器切換查看。</td></tr>
+      <tr data-jobs="BCEG" data-provider="market" data-not="不適合 D、H（本頁未查核可靠性與固定價）"><td>國際市場制</td><td><a href="https://tensordock.com" rel="noopener">TensorDock</a></td><td>按小時租 GPU 虛擬機，型態接近傳統 VM；本頁未取得可直接進試算器的公開固定價，先列總覽不進試算。</td></tr>
+      <tr data-jobs="BCFG" data-provider="serverless,free" data-not="不適合 D Bot 常駐（冷啟動、按需啟動）"><td>國際正規雲</td><td><a href="https://modal.com/pricing" rel="noopener">Modal</a></td><td>Serverless 按需 GPU＋每月 US$30 點數，零成本架模型 API 首選。</td></tr>
+      <tr data-jobs="BCH" data-provider="cloud" data-not="不適合 G 低價批次（正規雲價格較高）"><td>國際正規雲</td><td><a href="https://lambda.ai" rel="noopener">Lambda</a></td><td>正規雲、穩定，Quadro RTX 6000 US$0.69/hr 起，價格較高當對照組。</td></tr>
+      <tr data-jobs="CDH" data-provider="monthly" data-not="不適合 G 批次彈性（固定月租、綁約價要注意）"><td>國際正規雲</td><td><a href="https://www.gpu-mart.com/gpu-vps" rel="noopener">GPU Mart</a></td><td>固定月租 GPU VPS，廣告價需綁約，月繳價進試算。</td></tr>
+      <tr data-jobs="AB" data-provider="free" data-not="不適合 C、D、H（Notebook 工作階段會中斷）"><td>免費 Notebook</td><td><a href="https://www.kaggle.com" rel="noopener">Kaggle</a>／<a href="https://colab.research.google.com" rel="noopener">Colab</a></td><td>學訓練用；Kaggle 每週約 30 小時最能規劃，Colab 額度不保證。</td></tr>
+      <tr data-jobs="AB" data-provider="free" data-not="不適合 C、D、H（免費專案公開、單次 6 小時）"><td>免費 Notebook</td><td><a href="https://paperspace.com" rel="noopener">Paperspace Gradient</a></td><td>免費 M4000 8GB、單次最長 6 小時、專案公開；Pro US$8/月解鎖更多免費卡型。</td></tr>
+      <tr data-jobs="AB" data-provider="free" data-not="不適合 C、D、H（免費限制未公開）"><td>免費／便宜</td><td><a href="https://saturncloud.io" rel="noopener">Saturn Cloud</a></td><td>US$5 起始點數、T4 約 US$0.53/hr，免費方案限制未公開，標不確定。</td></tr>
+      <tr data-jobs="F" data-provider="free" data-not="不適合 B 訓練與 D 常駐（每日額度以分鐘計）"><td>免費／便宜</td><td><a href="https://huggingface.co/docs/hub/spaces-zerogpu" rel="noopener">HF ZeroGPU</a>／<a href="https://lightning.ai/pricing" rel="noopener">Lightning AI</a></td><td>ZeroGPU 做 Gradio 展示；Lightning 免費點數不確定，申請前確認。</td></tr>
+      <tr data-jobs="CFG" data-provider="serverless" data-not="不適合 D Bot 常駐（Serverless 冷啟動）；CPU／RAM 另計"><td>國際正規雲</td><td><a href="https://beam.cloud/pricing" rel="noopener">Beam</a></td><td>Serverless 4090 US$0.69/hr（GPU only，CPU／RAM 另計，4vCPU＋16GiB 合計約 US$1.77/hr，2026-12 查核）。</td></tr>
+      <tr data-jobs="BCEG" data-provider="market" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://www.thetacloud.com" rel="noopener">Theta EdgeCloud</a>／io.net</td><td>去中心化／市場制：Theta 4090 約 US$0.26/hr（官方頁，2026-12）；io.net 4090 約 US$0.25–0.30（聚合資料，官方價頁曾 404，未驗證）。</td></tr>
+      <tr data-jobs="BCH" data-provider="cloud" data-not="不適合 G 低價批次（正規雲價格較高）"><td>國際正規雲</td><td><a href="https://hyperstack.cloud" rel="noopener">Hyperstack</a>／Verda／Nebius／Vultr</td><td>正規雲對照組：Hyperstack A6000 48GB US$0.50、Spot US$0.40、A100 80GB 約 US$1.35–1.40（2026-10～12）；Verda A6000 約 US$0.74–0.95、Spot 約半價、A100 80GB 約 US$2.02（2026-10-16，歐洲機房、歐元計價為主）。</td></tr>
+      <tr data-jobs="AC" data-provider="local" data-not="不適合 B 大規模訓練與 H 對外服務（需自有顯卡、家用網路）"><td>本機</td><td>本機 Ollama</td><td>零月費，但需自有顯卡；VRAM 決定能跑的模型規模。</td></tr>
     </tbody>
   </table>
   <p class="meta" style="margin-top:10px">查核日期 2026-12-15（個別價格日期見試算器列與頁尾來源）。國網中心 TWCC／台智雲為其他管道：學研向，個人申請與價格需洽詢。</p>
@@ -330,7 +350,7 @@ footer li{margin:4px 0}
 
 <script>
 "use strict";
-var state={hours:30,currency:"TWD",rate:32,rpTier:"comm",purpose:"all",vramMin:0,freeOnly:false,twOnly:false,hideRisk:false,jobs:[]};
+var state={hours:30,currency:"TWD",rate:32,rpTier:"comm",purpose:"all",providerType:"all",vramMin:0,freeOnly:false,twOnly:false,hideRisk:false,jobs:[]};
 
 /* type: usd=US$/hr, twd=NT$/hr, modal=US$/hr扣$30點數, monthly=固定US$/月 */
 var ITEMS=[
@@ -369,9 +389,11 @@ var ITEMS=[
  {prov:"Novita AI",name:"RTX 4090 On-demand",vram:24,type:"usd",rate:0.33,tags:["train","api","burst"],note:"約價・按秒・2026-12 初"},
  {prov:"Clore.ai",name:"RTX 4090 市場參考",vram:24,type:"usd",rate:0.35,risk:true,tags:["train","burst"],note:"市場制區間約 US$0.20–0.52/hr（2026-11-19 中位 $0.52、12 月聚合約 $0.20）・試算用 $0.35 參考值・另有平台費・主機品質參差"},
  {prov:"Akash Network",name:"RTX 4090 競價平均",vram:24,type:"usd",rate:0.34,risk:true,tags:["train","api","burst"],note:"去中心化競價加權平均・非固定價・部署較工程向・2026-11-27"},
+ {prov:"Vast.ai",name:"RTX 3090 市場參考",vram:24,type:"usd",rate:0.22,from:true,risk:true,tags:["train","api","burst"],note:"社群主機市場起價・On-demand／Interruptible 分級・價格與主機品質依主機浮動"},
  {prov:"Lambda",name:"Quadro RTX 6000",vram:24,type:"usd",rate:0.69,tags:["train","api"],note:"正規雲・穩定・價格較高當對照組・2026-12-14 API 資料"},
  {prov:"Lambda",name:"RTX A6000",vram:48,type:"usd",rate:1.09,tags:["train","api"],note:"正規雲・2026-12-14 API 資料"},
  {prov:"Lambda",name:"A100 40GB",vram:40,type:"usd",rate:1.99,tags:["train","burst"],note:"正規雲・2026-12-14 API 資料"},
+ {prov:"Verda",name:"RTX A6000",vram:48,type:"usd",rate:0.74,from:true,tags:["train","api"],note:"正規雲・區間約 US$0.74–0.95/hr・Spot 約半價・歐洲機房、歐元計價為主・2026-10-16"},
  {prov:"iGPU.tw",name:"RTX 5070 Ti",vram:16,type:"twd",rate:20,tw:true,tags:["train","api"],note:"台灣整機・查核時全滿・僅國泰世華卡・不足 1 小時以 1 小時計"},
  {prov:"iGPU.tw",name:"AMD R9700",vram:32,type:"twd",rate:30,tw:true,tags:["train","burst"],note:"台灣整機・查核時全滿"},
  {prov:"iGPU.tw",name:"RTX 5090",vram:32,type:"twd",rate:40,tw:true,tags:["burst"],note:"台灣整機・查核時全滿"},
@@ -392,14 +414,28 @@ var ITEMS=[
 ];
 
 var JOBS={A:"學習/Notebook",B:"訓練/微調",C:"推論 API",D:"Bot 24h 常駐",E:"生圖/影片",F:"網頁 Demo",G:"批次運算",H:"長期穩定服務"};
+var PROVIDER_TYPES={all:"全部供應商類型",market:"市場制平台",cloud:"正規雲",serverless:"Serverless 按需",taiwan:"台灣逐時",monthly:"月租常駐",free:"免費額度",academic:"台灣學研",local:"本機"};
+function providerTypesOf(it){
+  if(it.prov==="Modal")return["serverless","free"];
+  if(["Beam","Novita AI","SaladCloud"].indexOf(it.prov)>=0)return["serverless"];
+  if(it.prov==="RunPod")return[state.rpTier==="comm"?"market":"cloud"];
+  if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net","Vast.ai"].indexOf(it.prov)>=0)return["market"];
+  if(["Lambda","Hyperstack","Verda"].indexOf(it.prov)>=0)return["cloud"];
+  if(["GPU Mart","TAKI","戰國策 NSS"].indexOf(it.prov)>=0)return["monthly"];
+  if(["AiPowerHub","GPUtw.ai","ZaoSeq 造序","iGPU.tw","Glows.ai"].indexOf(it.prov)>=0)return["taiwan"];
+  return[];
+}
+function providerTypeTagsHTML(types){
+  return types.map(function(t){return '<span class="tag type">'+(PROVIDER_TYPES[t]||t)+"</span>";}).join("");
+}
 function jobsOf(it){
   if(it.prov==="Modal")return["B","C","F","G"];
   if(it.prov==="Beam")return["C","F","G"];
   if(it.prov==="RunPod")return state.rpTier==="comm"?["B","C","E","G"]:["B","C","E","H"];
   if(it.prov==="SaladCloud")return["G","E"];
   if(it.prov==="Novita AI")return["C","E","G"];
-  if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net"].indexOf(it.prov)>=0)return["B","C","E","G"];
-  if(["Lambda","Hyperstack"].indexOf(it.prov)>=0)return it.risk?["B","G"]:["B","C","H"];
+  if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net","Vast.ai"].indexOf(it.prov)>=0)return["B","C","E","G"];
+  if(["Lambda","Hyperstack","Verda"].indexOf(it.prov)>=0)return it.risk?["B","G"]:["B","C","H"];
   if(["GPU Mart","TAKI","戰國策 NSS"].indexOf(it.prov)>=0)return["C","D","H"];
   if(it.prov==="ZaoSeq 造序")return it.tw?["B","C","E","H"]:["B","E","G"];
   return["B","C","E","H"]; /* AiPowerHub/GPUtw/Glows/iGPU.tw 台灣逐時 */
@@ -408,9 +444,9 @@ function notFitOf(it){
   if(it.prov==="Modal"||it.prov==="Beam")return "不適合 D Bot 常駐（冷啟動、按需啟動）";
   if(it.prov==="SaladCloud")return "明確不適合 C 推論 API 與 D Bot 常駐（可中斷）";
   if(it.prov==="Novita AI")return "不適合 D Bot 常駐與 H 長期穩定服務";
-  if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net"].indexOf(it.prov)>=0)return "C 需自負可靠性；不適合 D、H";
+  if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net","Vast.ai"].indexOf(it.prov)>=0)return "C 需自負可靠性；不適合 D、H";
   if(it.prov==="RunPod")return state.rpTier==="comm"?"不適合 D、H（社群主機可靠性較低）":"不適合 G 低價批次（Secure 溢價高）";
-  if(["Lambda","Hyperstack"].indexOf(it.prov)>=0)return it.risk?"Spot 可中斷，不適合 C、D、H":"不適合 G 低價批次（正規雲價格較高）";
+  if(["Lambda","Hyperstack","Verda"].indexOf(it.prov)>=0)return it.risk?"Spot 可中斷，不適合 C、D、H":"不適合 G 低價批次（正規雲價格較高）";
   if(["GPU Mart","TAKI","戰國策 NSS"].indexOf(it.prov)>=0)return "不適合 G 批次彈性（固定月租）";
   if(it.prov==="ZaoSeq 造序"&&!it.tw)return "不適合 H（經濟型為海外／共用）";
   return "不適合 D 長期常駐（逐時計費，用滿整月比月租貴）";
@@ -460,6 +496,7 @@ function breakeven(it){
 function render(){
   document.getElementById("hoursVal").textContent=state.hours;
   var list=ITEMS.filter(function(it){
+    if(state.providerType!=="all"&&providerTypesOf(it).indexOf(state.providerType)<0)return false;
     if(it.vram<state.vramMin)return false;
     if(state.twOnly&&!it.tw)return false;
     if(state.hideRisk&&it.risk)return false;
@@ -471,11 +508,15 @@ function render(){
     .sort(function(a,b){return a.cost-b.cost;});
   var max=list.length?list[list.length-1].cost:0;
   var box=document.getElementById("rows");
-  if(!list.length){box.innerHTML='<div class="empty">目前篩選下沒有方案。放寬 VRAM 或取消「只看目前 $0」試試。</div>';return;}
+  document.getElementById("resultMeta").textContent="目前顯示 "+list.length+" 個可計價方案"+
+    (state.providerType==="all"?"":"・供應商類型："+PROVIDER_TYPES[state.providerType])+
+    (state.providerType==="free"?"；Notebook 等免費方案見下方「免費方案比較」":"")+"。";
+  if(!list.length){box.innerHTML='<div class="empty">目前篩選下沒有方案。放寬供應商類型、VRAM 或取消「只看目前 $0」試試。</div>';return;}
   box.innerHTML=list.map(function(r){
     var it=r.it, pct=max>0?Math.max(1.5,r.cost/max*100):0;
     var cls=isMonthly(it)?"fixed":(r.cost===0?"free":(it.tw?"tw":""));
-    var tags=(it.tw?'<span class="tag tw">台灣</span>':"")+(r.cost===0&&state.hours>0?'<span class="tag free">點數內 $0</span>':"")+(isMonthly(it)?'<span class="tag warn">'+(it.floor?'廣告價下限':'固定月租')+'</span>':"")+(it.risk?'<span class="tag warn">可中斷／市場制</span>':"");
+    var types=providerTypesOf(it);
+    var tags=providerTypeTagsHTML(types)+(it.tw&&types.indexOf("taiwan")<0?'<span class="tag tw">台灣</span>':"")+(r.cost===0&&state.hours>0?'<span class="tag free">點數內 $0</span>':"")+(isMonthly(it)?'<span class="tag warn">'+(it.floor?'廣告價下限':'固定月租')+'</span>':"")+(it.risk?'<span class="tag warn">可中斷／市場制</span>':"");
     var sub=it.vram+"GB VRAM ・ "+rateLabel(it)+(it.note?" ・ "+it.note:"");
     if(isMonthly(it)){var be=breakeven(it);if(be)sub+=" ・ "+be;}
     if(it.type==="modal"&&r.cost>0)sub+=" ・ 點數可撐約 "+Math.floor(30/it.rate)+" 小時，超出才付費";
@@ -502,6 +543,12 @@ slider.addEventListener("input",function(){
 });
 pressGroup("presets","data-h",function(v){state.hours=+v;slider.value=v;render();});
 pressGroup("purpose","data-p",function(v){state.purpose=v;render();renderFree();});
+pressGroup("providerFilter","data-provider",function(v){
+  state.providerType=v;
+  if(v==="market"&&state.rpTier!=="comm")setTier("comm");
+  else if(v==="cloud"&&state.rpTier!=="secure")setTier("secure");
+  else render();
+});
 pressGroup("vramFilter","data-v",function(v){state.vramMin=+v;render();});
 document.getElementById("curTWD").addEventListener("click",function(){setCur("TWD");});
 document.getElementById("curUSD").addEventListener("click",function(){setCur("USD");});
@@ -512,7 +559,13 @@ document.getElementById("rpComm").addEventListener("click",function(){setTier("c
 document.getElementById("rpSecure").addEventListener("click",function(){setTier("secure");});
 function setTier(t){state.rpTier=t;
   document.getElementById("rpComm").setAttribute("aria-pressed",t==="comm"?"true":"false");
-  document.getElementById("rpSecure").setAttribute("aria-pressed",t==="secure"?"true":"false");render();}
+  document.getElementById("rpSecure").setAttribute("aria-pressed",t==="secure"?"true":"false");
+  if(state.providerType==="market"||state.providerType==="cloud"){
+    state.providerType=t==="comm"?"market":"cloud";
+    Array.prototype.forEach.call(document.querySelectorAll("#providerFilter button"),function(x){
+      x.setAttribute("aria-pressed",x.getAttribute("data-provider")===state.providerType?"true":"false");});
+  }
+  render();}
 document.getElementById("rate").addEventListener("input",function(e){
   var v=parseFloat(e.target.value);if(v>0){state.rate=v;render();}});
 document.getElementById("freeOnly").addEventListener("change",function(e){state.freeOnly=e.target.checked;render();});
@@ -588,8 +641,12 @@ jobFilter.addEventListener("click",function(e){
   else{state.jobs.push(j);b.setAttribute("aria-pressed","true");}
   applyJobFilter();
 });
-/* 總覽表補適合工作標籤與不適合一句話 */
+/* 總覽表補供應商類型、適合工作標籤與不適合一句話 */
 Array.prototype.forEach.call(document.querySelectorAll("section[aria-labelledby=sites-h] tbody tr[data-jobs]"),function(tr){
+  var providerTd=tr.querySelectorAll("td")[1];
+  if(tr.getAttribute("data-provider")){
+    providerTd.innerHTML+='<div class="type-tags">'+providerTypeTagsHTML(tr.getAttribute("data-provider").split(","))+"</div>";
+  }
   var td=tr.querySelectorAll("td")[2];
   td.innerHTML+='<div style="margin-top:4px">適合：'+jobTagsHTML(tr.getAttribute("data-jobs").split(""))+
     '<span style="color:var(--amber);font-size:13px">'+tr.getAttribute("data-not")+"</span></div>";
