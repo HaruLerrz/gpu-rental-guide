@@ -121,7 +121,7 @@ footer li{margin:4px 0}
   <p class="meta">收錄範圍：台灣逐時／月租、國際主要市場與正規雲、免費方案。全球有數百家小型主機商，無法全列；未列的以市場制平台（Vast／Clore／Akash 等）代表，本頁不宣稱列完所有業者。</p>
   <h1>免費與便宜 GPU，到底要花多少？</h1>
   <p class="lede">先講結論：<b style="color:var(--text)">沒有可靠、永久免費、能 24 小時開機又能 SSH 裝 Docker 的 GPU VPS。</b>
-  但接受「有需要才啟動 GPU」，免費額度就很夠用；台灣本地按小時租的價格，也比多數人想的便宜。而且網站遠不只兩家：台灣逐時、台灣月租、國際市場制、正規雲、免費 Notebook 加起來二十幾家主要方案，可計價的進試算器拉滑桿用你自己的使用時數比，每家都標適合與不適合的工作。</p>
+  但接受「有需要才啟動 GPU」，免費額度就很夠用；台灣本地按小時租的價格，也比多數人想的便宜。本頁收錄台灣逐時、台灣月租、國際市場制、正規雲、免費 Notebook 加起來二十幾家主要方案，可計價的進試算器拉滑桿用你自己的使用時數比，每家都標適合與不適合的工作。</p>
   <div class="verdict">
     <div class="card"><div class="k">完全零成本架模型 API</div><div class="v">Modal</div><div class="d">Starter $0/月＋每月 US$30 運算點數，L4 24GB 約可跑 40 小時（未扣 CPU/RAM）。</div></div>
     <div class="card"><div class="k">學訓練、跑 Notebook</div><div class="v">Kaggle</div><div class="d">每週約 30 GPU 小時、2×T4 各 16GB，免費額度最能規劃。</div></div>
@@ -133,7 +133,7 @@ footer li{margin:4px 0}
 
 <section id="calc" aria-labelledby="calc-h">
   <h2 id="calc-h">月成本試算器</h2>
-  <p class="note">拖動時數，所有方案即時重算並依月成本排序。Modal 已扣每月 US$30 點數，顯示的是<b>實付</b>；GPU Mart、TAKI、戰國策月租是固定月租，不隨時數變。標「可中斷／市場制」的是便宜但可能被踢或價格浮動的方案，預設顯示，可用開關隱藏。供應商類型可切換市場制、正規雲、Serverless、台灣逐時、月租常駐與免費額度，不限 RunPod。</p>
+  <p class="note">拖動時數，所有方案即時重算並依月成本排序。Modal 已扣每月 US$30 點數，顯示的是<b>實付</b>；GPU Mart、TAKI、戰國策月租是固定月租，不隨時數變。標「可中斷／市場制」的是便宜但可能被踢或價格浮動的方案，預設顯示，可用開關隱藏。可用「供應商類型」篩選市場制、正規雲、Serverless、台灣逐時、月租常駐與免費額度。</p>
   <div class="panel">
     <div class="controls" style="justify-content:space-between">
       <label for="hours" style="color:var(--muted);font-size:14px">每月使用時數</label>
@@ -157,7 +157,7 @@ footer li{margin:4px 0}
         <input type="number" id="rate" value="32" min="1" max="100" step="0.1" inputmode="decimal"> TWD（試算假設）
       </label>
     </div>
-    <p class="provider-note"><b>RunPod 的 Community／Secure 是它自己的分級名，不是全域模式。</b>試算器把兩層分開列成獨立方案（例如「RunPod Community · RTX 4090」與「RunPod Secure · RTX 4090」同時顯示、各自計價），跟 Salad 低／高優先兩列一樣。其他廠商用不同名字分同樣的事：Vast 分 On-demand／Interruptible、Salad 分優先級、Hyperstack／Verda 分 On-demand／Spot、Modal／Beam 則是 Serverless 按需啟動。想只看某一類，用下方「供應商類型」篩選：市場制只留 Community 列、正規雲只留 Secure 列。</p>
+    <p class="provider-note"><b>RunPod 的 Community／Secure 是它自己的分級名。</b>試算器把兩層分開列成獨立方案（例如「RunPod Community · RTX 4090」與「RunPod Secure · RTX 4090」同時顯示、各自計價），跟 Salad 低／高優先兩列一樣。其他廠商用不同名字分同樣的事：Vast 分 On-demand／Interruptible、Salad 分優先級、Hyperstack／Verda 分 On-demand／Spot、Modal／Beam 則是 Serverless 按需啟動。想只看某一類，用下方「供應商類型」篩選：市場制只留 Community 列、正規雲只留 Secure 列。</p>
     <div class="controls" style="margin-top:10px">
       <span style="font-size:13px;color:var(--muted)">供應商類型</span>
       <span class="chiprow" id="providerFilter" role="group" aria-label="供應商類型篩選">
@@ -224,8 +224,8 @@ footer li{margin:4px 0}
 </section>
 
 <section aria-labelledby="sites-h">
-  <h2 id="sites-h">還有這些網站：主要供應商總覽</h2>
-  <p class="note">不只兩家，但也不是全球全部：這是主要可租方案總覽。依型態分類，每家一句話定位＋供應商類型標籤＋適合工作標籤（可用上方試算器的 A–H 篩選同步過濾本表，供應商類型標籤可對照試算器篩選）；可計價的都已進試算器排序，免費的在下一區有詳細卡片。全球數百家小型主機商無法全列，未列的以 Vast／Clore／Akash 等市場制平台代表。</p>
+  <h2 id="sites-h">主要供應商總覽</h2>
+  <p class="note">本表收錄主要可租方案，不是全球全部業者。依型態分類，每家一句話定位＋供應商類型標籤＋適合工作標籤（可用上方試算器的 A–H 篩選同步過濾本表，供應商類型標籤可對照試算器篩選）；可計價的都已進試算器排序，免費的在下一區有詳細卡片。全球數百家小型主機商無法全列，未列的以 Vast／Clore／Akash 等市場制平台代表。</p>
   <table>
     <thead><tr><th scope="col">分類</th><th scope="col">網站</th><th scope="col">一句話定位</th></tr></thead>
     <tbody>
@@ -241,7 +241,7 @@ footer li{margin:4px 0}
       <tr data-jobs="CEG" data-provider="serverless" data-not="不適合 D Bot 常駐與 H 長期穩定服務"><td>國際市場制</td><td><a href="https://novita.ai" rel="noopener">Novita AI</a></td><td>4090 Spot 約 US$0.18、On-demand 約 US$0.33/hr，按秒計費。</td></tr>
       <tr data-jobs="BCEG" data-provider="market" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://clore.ai" rel="noopener">Clore.ai</a></td><td>市場制 4090 約 US$0.20–0.52/hr 浮動，另有平台費，主機品質參差。</td></tr>
       <tr data-jobs="BCEG" data-provider="market" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://akash.network" rel="noopener">Akash Network</a></td><td>去中心化競價，4090 加權平均約 US$0.34/hr，部署較工程向。</td></tr>
-      <tr data-jobs="BCEG" data-provider="market,cloud" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制／正規雲</td><td><a href="https://vast.ai" rel="noopener">Vast.ai</a>／<a href="https://www.runpod.io/pricing" rel="noopener">RunPod</a></td><td>Vast 與 RunPod Community 是社群主機市場，3090 約 US$0.22/hr 起，可靠性低於正規雲；RunPod Secure 屬正規雲。試算器中 Community 與 Secure 分開列成獨立方案、同時比較，沒有全域切換。</td></tr>
+      <tr data-jobs="BCEG" data-provider="market,cloud" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制／正規雲</td><td><a href="https://vast.ai" rel="noopener">Vast.ai</a>／<a href="https://www.runpod.io/pricing" rel="noopener">RunPod</a></td><td>Vast 與 RunPod Community 是社群主機市場，3090 約 US$0.22/hr 起，可靠性低於正規雲；RunPod Secure 屬正規雲。試算器中 Community 與 Secure 分開列成獨立方案、同時比較。</td></tr>
       <tr data-jobs="BCEG" data-provider="market" data-not="不適合 D、H（本頁未查核可靠性與固定價）"><td>國際市場制</td><td><a href="https://tensordock.com" rel="noopener">TensorDock</a></td><td>按小時租 GPU 虛擬機，型態接近傳統 VM；本頁未取得可直接進試算器的公開固定價，先列總覽不進試算。</td></tr>
       <tr data-jobs="BCFG" data-provider="serverless,free" data-not="不適合 D Bot 常駐（冷啟動、按需啟動）"><td>國際正規雲</td><td><a href="https://modal.com/pricing" rel="noopener">Modal</a></td><td>Serverless 按需 GPU＋每月 US$30 點數，零成本架模型 API 首選。</td></tr>
       <tr data-jobs="BCH" data-provider="cloud" data-not="不適合 G 低價批次（正規雲價格較高）"><td>國際正規雲</td><td><a href="https://lambda.ai" rel="noopener">Lambda</a></td><td>正規雲、穩定，Quadro RTX 6000 US$0.69/hr 起，價格較高當對照組。</td></tr>
@@ -289,19 +289,18 @@ footer li{margin:4px 0}
 </section>
 
 <section aria-labelledby="fix-h">
-  <h2 id="fix-h">查證後修正：GPT 原文哪裡要打折</h2>
-  <p class="note">這頁的數字已依 2026-12-15 查證修正，以下是和原文不同的地方，分享給同學時請連這區一起看。</p>
+  <h2 id="fix-h">價格陷阱：看起來便宜、實際要注意</h2>
+  <p class="note">比價時最容易踩到的坑都在這裡。看到特別便宜的數字，先對照這一區再決定。</p>
   <ol class="fix">
-    <li><b>RunPod 只列了貴的那軌。</b>原文是 Secure Cloud 價；Community Cloud 便宜很多（A5000 US$0.16 對 US$0.27、4090 US$0.34 對 US$0.89）。Community 是社群主機，可靠性與可用性較低、網路磁碟等功能受限。試算器把兩軌分開列成獨立方案同時比較。</li>
-    <li><b>GPU Mart 廣告價要綁約。</b>Express 2GB 的 US$11.60 是 24 個月約的促銷月均價，續約約 US$29；RTX 5060 廣告 US$85、月繳約 US$99；RTX A4000 廣告 US$119、月繳約 US$149。試算器用月繳價。</li>
-    <li><b>Oracle Always Free 已砍半。</b>2026-06-15 起 Ampere A1 是 2 OCPU／12GB RAM，不是舊資料的 4 OCPU／24GB；無 GPU、閒置可能被回收、需真實信用卡驗證。</li>
-    <li><b>Kaggle 與 Colab 的實際額度。</b>Kaggle 每週約 30 GPU 小時、單次最長 12 小時、2×T4（各 16GB），P100 已於 2026-09-15 退役。Colab 免費通常是 T4 16GB 但不保證、額度未公開、單次最長約 12 小時、閒置會斷。</li>
-    <li><b>ZeroGPU 的額度是訪客的。</b>免費帳號每日 5 分鐘、未登入 2 分鐘、PRO US$9/月每日 40 分鐘；免費帳號（信箱驗證＋滿 30 天）可架 2 個 ZeroGPU Space，僅限 Gradio。目前後端約 RTX PRO 6000 切分 48GB（xlarge 96GB 扣雙倍額度），硬體可能再換。</li>
-    <li><b>Lightning AI 免費點數不確定。</b>舊資料說新戶最高 30 點、約 80 GPU 小時；2026-12 價格頁已不列免費點數，只說符合資格者有贈點。不要當確定免費額度宣傳，申請前確認。免費 CPU Studio 每 4 小時需重啟。</li>
-    <li><b>Modal 點數的邊界。</b>Starter $0/月＋每月 US$30 點數屬實，超額按秒計費、CPU／記憶體另計；點數不涵蓋 Model API 的 token 費用，那部分從第一個請求就收費。</li>
-    <li><b>原文漏了台灣選項。</b>AiPowerHub（3090 NT$9/hr，需審核、暫不能線上儲值）、iGPU.tw（5070 Ti NT$20/hr，查核時全滿、僅國泰世華卡）、ZaoSeq 造序科技（經濟型 3090 NT$11/hr 起、台灣專用型 4090 NT$19–21/hr，價格浮動）都已加入試算器。</li>
-    <li><b>造序最低價不是台灣機房。</b>NT$15/hr 的 4090 是經濟型（海外／共用實體 GPU），台灣專用型是 NT$19–21/hr；3090／5090／PRO 6000 的最低價同理是經濟型起價、機房依配置而異。試算器已分開標示，「只看台灣」只會留下台灣專用型。</li>
-    <li><b>網站遠不只兩家。</b>台灣還有 GPUtw.ai、Glows.ai、TAKI 月租、戰國策 NSS、國網中心 TWCC；國際便宜的有 SaladCloud、Novita、Clore、Akash，正規雲有 Lambda，免費補充 Paperspace 與 Saturn Cloud。全部整理在「還有這些網站」總覽，可計價的都進了試算器。</li>
+    <li><b>注意 RunPod 有兩層價格。</b>同一張卡分 Community（社群主機）與 Secure（專業資料中心）兩層，價差很大：A5000 是 US$0.16 對 US$0.27/hr、4090 是 US$0.34 對 US$0.89/hr。Community 便宜，但可靠性與可用性較低、網路磁碟等功能受限。試算器把兩層分開列成獨立方案同時比較。</li>
+    <li><b>注意 GPU Mart 廣告價是綁約價。</b>Express 2GB 的 US$11.60 是 24 個月約的促銷月均價，續約約 US$29；RTX 5060 廣告 US$85、月繳約 US$99；RTX A4000 廣告 US$119、月繳約 US$149。試算器用的是月繳價。</li>
+    <li><b>注意 Oracle Always Free 規格已縮小。</b>2026-06-15 起 Ampere A1 是 2 OCPU／12GB RAM；若在網路上看到 4 OCPU／24GB，那是調整前的舊規格。這個方案無 GPU、閒置可能被回收、需真實信用卡驗證。</li>
+    <li><b>注意 Kaggle 與 Colab 的實際額度。</b>Kaggle 每週約 30 GPU 小時、單次最長 12 小時、2×T4（各 16GB），P100 已於 2026-09-15 退役。Colab 免費通常是 T4 16GB 但不保證、額度未公開、單次最長約 12 小時、閒置會斷。</li>
+    <li><b>注意 ZeroGPU 的額度是算訪客的。</b>免費帳號每日 5 分鐘、未登入 2 分鐘、PRO US$9/月每日 40 分鐘；免費帳號（信箱驗證＋滿 30 天）可架 2 個 ZeroGPU Space，僅限 Gradio。目前後端約 RTX PRO 6000 切分 48GB（xlarge 96GB 扣雙倍額度），硬體可能再換。</li>
+    <li><b>注意 Lightning AI 免費點數不確定。</b>2026-12 價格頁未列免費點數，只說符合資格者有贈點，不要把它當確定免費額度，申請前先確認。免費 CPU Studio 每 4 小時需重啟。</li>
+    <li><b>注意 Modal 點數的邊界。</b>Starter $0/月＋每月 US$30 點數，超額按秒計費、CPU／記憶體另計；點數不涵蓋 Model API 的 token 費用，那部分從第一個請求就收費。</li>
+    <li><b>注意台灣逐時方案的門檻。</b>AiPowerHub（3090 NT$9/hr）需申請審核、暫不能線上儲值；iGPU.tw（5070 Ti NT$20/hr）不足 1 小時以 1 小時計，2026-12-15 查核時庫存全滿、僅接受國泰世華卡；ZaoSeq 造序科技價格隨供需浮動。</li>
+    <li><b>注意造序最低價不是台灣機房。</b>NT$15/hr 的 4090 是經濟型（海外／共用實體 GPU），台灣專用型是 NT$19–21/hr；3090／5090／PRO 6000 的最低價同理是經濟型起價、機房依配置而異。試算器已分開標示，「只看台灣」只會留下台灣專用型。</li>
   </ol>
 </section>
 
@@ -566,10 +565,10 @@ var FREE=[
  {name:"Kaggle",jobs:["A","B"],notfit:"不適合 C、D、H",quota:"每週約 30 GPU 小時",tags:["train"],deploy:"不行，Notebook 環境",limit:"2×T4 各 16GB、單次最長 12 小時；P100 已退役",who:"學訓練、做課程作業",src:"https://www.kaggle.com"},
  {name:"Google Colab",jobs:["A","B"],notfit:"不適合 C、D、H（禁止當遠端伺服器）",quota:"動態額度，未公開",tags:["train"],deploy:"不行，工作階段會中斷",limit:"通常 T4 16GB 但不保證；單次最長約 12 小時、閒置會斷；禁止當遠端伺服器用",who:"快速試程式、跑範例",src:"https://colab.research.google.com"},
  {name:"Hugging Face ZeroGPU",jobs:["F"],notfit:"不適合 B 訓練與 D 常駐",quota:"每日 5 分鐘（訪客額度）",tags:["demo"],deploy:"按需啟動，僅 Gradio Space",limit:"未登入 2 分鐘、PRO $9/月每日 40 分鐘；免費帳號滿 30 天可架 2 個 Space；後端約 RTX PRO 6000 切分 48GB",who:"做 AI 網頁展示",src:"https://huggingface.co/docs/hub/spaces-zerogpu"},
- {name:"Lightning AI",jobs:["A","B"],notfit:"不適合 C、D、H",quota:"免費點數不確定",tags:["train","api"],deploy:"有條件",limit:"2026-12 價格頁未列免費點數（舊資料最高 30 點），申請前確認；免費 CPU Studio 每 4 小時需重啟",who:"想試 PyTorch 雲端工作室的人",src:"https://lightning.ai/pricing"},
+ {name:"Lightning AI",jobs:["A","B"],notfit:"不適合 C、D、H",quota:"免費點數不確定",tags:["train","api"],deploy:"有條件",limit:"2026-12 價格頁未列免費點數、僅稱符合資格者有贈點，申請前確認；免費 CPU Studio 每 4 小時需重啟",who:"想試 PyTorch 雲端工作室的人",src:"https://lightning.ai/pricing"},
  {name:"Paperspace Gradient",jobs:["A","B"],notfit:"不適合 C、D、H",quota:"免費 M4000 8GB",tags:["train"],deploy:"不行，Notebook 環境",limit:"單次最長 6 小時、5GB 儲存、免費專案公開；Pro US$8/月解鎖 P5000／RTX5000／A4000 等免費卡型（依可用性）",who:"想多一個免費 Notebook 備援的人",src:"https://paperspace.com"},
  {name:"Saturn Cloud",jobs:["A","B"],notfit:"不適合 C、D、H（免費限制未公開）",quota:"US$5 起始點數（不確定）",tags:["train","api"],deploy:"有條件",limit:"T4 約 US$0.53/hr 按小時；免費方案限制未公開，不要當確定免費額度，申請前確認",who:"想試便宜 T4 的人",src:"https://saturncloud.io"},
- {name:"Oracle Cloud",jobs:["D"],notfit:"無 GPU，不適合 B、C、E",quota:"Always Free（無 GPU）",tags:["bot"],deploy:"可以，24 小時 CPU 主機",limit:"Ampere A1 已砍半為 2 OCPU／12GB RAM；閒置可能被回收；需真實信用卡驗證",who:"放 Bot 本體、SQLite、排程",src:"https://www.oracle.com/tw/cloud/free/"}
+ {name:"Oracle Cloud",jobs:["D"],notfit:"無 GPU，不適合 B、C、E",quota:"Always Free（無 GPU）",tags:["bot"],deploy:"可以，24 小時 CPU 主機",limit:"Ampere A1 目前為 2 OCPU／12GB RAM（2026-06-15 起縮小）；閒置可能被回收；需真實信用卡驗證",who:"放 Bot 本體、SQLite、排程",src:"https://www.oracle.com/tw/cloud/free/"}
 ];
 function renderFree(){
   var list=FREE.filter(function(f){return (state.purpose==="all"||f.tags.indexOf(state.purpose)>=0)&&
