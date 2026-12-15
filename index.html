@@ -156,12 +156,8 @@ footer li{margin:4px 0}
       <label class="ctl">匯率 1 USD =
         <input type="number" id="rate" value="32" min="1" max="100" step="0.1" inputmode="decimal"> TWD（試算假設）
       </label>
-      <span class="seg" role="group" aria-label="RunPod 方案">
-        <button id="rpComm" aria-pressed="true">RunPod Community</button>
-        <button id="rpSecure" aria-pressed="false">RunPod Secure</button>
-      </span>
     </div>
-    <p class="provider-note"><b>Community／Secure 是 RunPod 自己的分級名，不是所有廠商共用的選項。</b>其他廠商用不同名字分同樣的事：Vast 分 On-demand／Interruptible、Salad 分優先級、Hyperstack／Verda 分 On-demand／Spot、Modal／Beam 則是 Serverless 按需啟動。下方可用「供應商類型」篩選非 RunPod 方案；可計價的分級已列成獨立方案列比較。</p>
+    <p class="provider-note"><b>RunPod 的 Community／Secure 是它自己的分級名，不是全域模式。</b>試算器把兩層分開列成獨立方案（例如「RunPod Community · RTX 4090」與「RunPod Secure · RTX 4090」同時顯示、各自計價），跟 Salad 低／高優先兩列一樣。其他廠商用不同名字分同樣的事：Vast 分 On-demand／Interruptible、Salad 分優先級、Hyperstack／Verda 分 On-demand／Spot、Modal／Beam 則是 Serverless 按需啟動。想只看某一類，用下方「供應商類型」篩選：市場制只留 Community 列、正規雲只留 Secure 列。</p>
     <div class="controls" style="margin-top:10px">
       <span style="font-size:13px;color:var(--muted)">供應商類型</span>
       <span class="chiprow" id="providerFilter" role="group" aria-label="供應商類型篩選">
@@ -175,7 +171,7 @@ footer li{margin:4px 0}
       </span>
     </div>
     <details class="rp-note">
-      <summary>Community 跟 Secure 差在哪？（點開看白話說明）</summary>
+      <summary>RunPod 的 Community／Secure 兩列差在哪？（點開看白話說明）</summary>
       <div class="cols">
         <div class="col"><b>Community Cloud：跟個人／小型主機商租</b>
           <p>RunPod 審核過的 P2P 池，便宜約一半（4090 US$0.34 對 US$0.89/hr）。代價：主機可能離線、網速與磁碟品質參差、沒有 Network Volume（可跨 Pod 保留的儲存）、無 SLA；且 RunPod 已停止招募新 Community 主機，池子可能縮小。</p>
@@ -245,7 +241,7 @@ footer li{margin:4px 0}
       <tr data-jobs="CEG" data-provider="serverless" data-not="不適合 D Bot 常駐與 H 長期穩定服務"><td>國際市場制</td><td><a href="https://novita.ai" rel="noopener">Novita AI</a></td><td>4090 Spot 約 US$0.18、On-demand 約 US$0.33/hr，按秒計費。</td></tr>
       <tr data-jobs="BCEG" data-provider="market" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://clore.ai" rel="noopener">Clore.ai</a></td><td>市場制 4090 約 US$0.20–0.52/hr 浮動，另有平台費，主機品質參差。</td></tr>
       <tr data-jobs="BCEG" data-provider="market" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制</td><td><a href="https://akash.network" rel="noopener">Akash Network</a></td><td>去中心化競價，4090 加權平均約 US$0.34/hr，部署較工程向。</td></tr>
-      <tr data-jobs="BCEG" data-provider="market,cloud" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制／正規雲</td><td><a href="https://vast.ai" rel="noopener">Vast.ai</a>／<a href="https://www.runpod.io/pricing" rel="noopener">RunPod</a></td><td>Vast 與 RunPod Community 是社群主機市場，3090 約 US$0.22/hr 起，可靠性低於正規雲；RunPod Secure 屬正規雲，價格在試算器切換查看。</td></tr>
+      <tr data-jobs="BCEG" data-provider="market,cloud" data-not="C 需自負可靠性；不適合 D、H"><td>國際市場制／正規雲</td><td><a href="https://vast.ai" rel="noopener">Vast.ai</a>／<a href="https://www.runpod.io/pricing" rel="noopener">RunPod</a></td><td>Vast 與 RunPod Community 是社群主機市場，3090 約 US$0.22/hr 起，可靠性低於正規雲；RunPod Secure 屬正規雲。試算器中 Community 與 Secure 分開列成獨立方案、同時比較，沒有全域切換。</td></tr>
       <tr data-jobs="BCEG" data-provider="market" data-not="不適合 D、H（本頁未查核可靠性與固定價）"><td>國際市場制</td><td><a href="https://tensordock.com" rel="noopener">TensorDock</a></td><td>按小時租 GPU 虛擬機，型態接近傳統 VM；本頁未取得可直接進試算器的公開固定價，先列總覽不進試算。</td></tr>
       <tr data-jobs="BCFG" data-provider="serverless,free" data-not="不適合 D Bot 常駐（冷啟動、按需啟動）"><td>國際正規雲</td><td><a href="https://modal.com/pricing" rel="noopener">Modal</a></td><td>Serverless 按需 GPU＋每月 US$30 點數，零成本架模型 API 首選。</td></tr>
       <tr data-jobs="BCH" data-provider="cloud" data-not="不適合 G 低價批次（正規雲價格較高）"><td>國際正規雲</td><td><a href="https://lambda.ai" rel="noopener">Lambda</a></td><td>正規雲、穩定，Quadro RTX 6000 US$0.69/hr 起，價格較高當對照組。</td></tr>
@@ -296,7 +292,7 @@ footer li{margin:4px 0}
   <h2 id="fix-h">查證後修正：GPT 原文哪裡要打折</h2>
   <p class="note">這頁的數字已依 2026-12-15 查證修正，以下是和原文不同的地方，分享給同學時請連這區一起看。</p>
   <ol class="fix">
-    <li><b>RunPod 只列了貴的那軌。</b>原文是 Secure Cloud 價；Community Cloud 便宜很多（A5000 US$0.16 對 US$0.27、4090 US$0.34 對 US$0.89）。Community 是社群主機，可靠性與可用性較低、網路磁碟等功能受限。試算器可切換兩軌。</li>
+    <li><b>RunPod 只列了貴的那軌。</b>原文是 Secure Cloud 價；Community Cloud 便宜很多（A5000 US$0.16 對 US$0.27、4090 US$0.34 對 US$0.89）。Community 是社群主機，可靠性與可用性較低、網路磁碟等功能受限。試算器把兩軌分開列成獨立方案同時比較。</li>
     <li><b>GPU Mart 廣告價要綁約。</b>Express 2GB 的 US$11.60 是 24 個月約的促銷月均價，續約約 US$29；RTX 5060 廣告 US$85、月繳約 US$99；RTX A4000 廣告 US$119、月繳約 US$149。試算器用月繳價。</li>
     <li><b>Oracle Always Free 已砍半。</b>2026-06-15 起 Ampere A1 是 2 OCPU／12GB RAM，不是舊資料的 4 OCPU／24GB；無 GPU、閒置可能被回收、需真實信用卡驗證。</li>
     <li><b>Kaggle 與 Colab 的實際額度。</b>Kaggle 每週約 30 GPU 小時、單次最長 12 小時、2×T4（各 16GB），P100 已於 2026-09-15 退役。Colab 免費通常是 T4 16GB 但不保證、額度未公開、單次最長約 12 小時、閒置會斷。</li>
@@ -350,7 +346,7 @@ footer li{margin:4px 0}
 
 <script>
 "use strict";
-var state={hours:30,currency:"TWD",rate:32,rpTier:"comm",purpose:"all",providerType:"all",vramMin:0,freeOnly:false,twOnly:false,hideRisk:false,jobs:[]};
+var state={hours:30,currency:"TWD",rate:32,purpose:"all",providerType:"all",vramMin:0,freeOnly:false,twOnly:false,hideRisk:false,jobs:[]};
 
 /* type: usd=US$/hr, twd=NT$/hr, modal=US$/hr扣$30點數, monthly=固定US$/月 */
 var ITEMS=[
@@ -361,12 +357,18 @@ var ITEMS=[
  {prov:"Modal",name:"A100 40GB",vram:40,type:"modal",rate:2.19,tags:["train","api","burst"],note:"每月 $30 點數約可跑 14 小時"},
  {prov:"Modal",name:"A100 80GB",vram:80,type:"modal",rate:2.69,tags:["train","burst"],note:"每月 $30 點數約可跑 11 小時"},
  {prov:"Modal",name:"H100",vram:80,type:"modal",rate:4.29,tags:["train","burst"],note:"每月 $30 點數約可跑 7 小時"},
- {prov:"RunPod",name:"RTX A5000",vram:24,type:"runpod",comm:0.16,secure:0.27,tags:["train","api","burst"],note:"最便宜的 24GB"},
- {prov:"RunPod",name:"RTX 3090",vram:24,type:"runpod",comm:0.22,secure:0.50,tags:["train","api","burst"],note:""},
- {prov:"RunPod",name:"RTX A6000",vram:48,type:"runpod",comm:0.33,secure:0.69,tags:["train","api","burst"],note:"便宜的 48GB"},
- {prov:"RunPod",name:"A40",vram:48,type:"runpod",comm:0.35,secure:0.59,tags:["train","api","burst"],note:""},
- {prov:"RunPod",name:"RTX 4090",vram:24,type:"runpod",comm:0.34,secure:0.89,tags:["train","burst"],note:"速度快，Secure 溢價也最高"},
- {prov:"RunPod",name:"RTX 5090",vram:32,type:"runpod",comm:0.69,secure:1.39,tags:["burst"],note:""},
+ {prov:"RunPod",name:"Community · RTX A5000",tier:"comm",vram:24,type:"usd",rate:0.16,risk:true,tags:["train","api","burst"],note:"最便宜的 24GB・社群主機，可靠性較低"},
+ {prov:"RunPod",name:"Secure · RTX A5000",tier:"secure",vram:24,type:"usd",rate:0.27,tags:["train","api","burst"],note:"專業資料中心・最便宜的 Secure 24GB"},
+ {prov:"RunPod",name:"Community · RTX 3090",tier:"comm",vram:24,type:"usd",rate:0.22,risk:true,tags:["train","api","burst"],note:"社群主機，可靠性較低"},
+ {prov:"RunPod",name:"Secure · RTX 3090",tier:"secure",vram:24,type:"usd",rate:0.50,tags:["train","api","burst"],note:"專業資料中心"},
+ {prov:"RunPod",name:"Community · RTX A6000",tier:"comm",vram:48,type:"usd",rate:0.33,risk:true,tags:["train","api","burst"],note:"便宜的 48GB・社群主機，可靠性較低"},
+ {prov:"RunPod",name:"Secure · RTX A6000",tier:"secure",vram:48,type:"usd",rate:0.69,tags:["train","api","burst"],note:"專業資料中心"},
+ {prov:"RunPod",name:"Community · A40",tier:"comm",vram:48,type:"usd",rate:0.35,risk:true,tags:["train","api","burst"],note:"社群主機，可靠性較低"},
+ {prov:"RunPod",name:"Secure · A40",tier:"secure",vram:48,type:"usd",rate:0.59,tags:["train","api","burst"],note:"專業資料中心"},
+ {prov:"RunPod",name:"Community · RTX 4090",tier:"comm",vram:24,type:"usd",rate:0.34,risk:true,tags:["train","burst"],note:"速度快・社群主機，可靠性較低"},
+ {prov:"RunPod",name:"Secure · RTX 4090",tier:"secure",vram:24,type:"usd",rate:0.89,tags:["train","burst"],note:"速度快，Secure 溢價也最高"},
+ {prov:"RunPod",name:"Community · RTX 5090",tier:"comm",vram:32,type:"usd",rate:0.69,risk:true,tags:["burst"],note:"社群主機，可靠性較低"},
+ {prov:"RunPod",name:"Secure · RTX 5090",tier:"secure",vram:32,type:"usd",rate:1.39,tags:["burst"],note:"專業資料中心"},
  {prov:"AiPowerHub",name:"RTX 3090",vram:24,type:"twd",rate:9,tw:true,tags:["train","api","burst"],note:"台灣機房・按秒計費・需申請審核約 1 工作天・暫不能線上儲值"},
  {prov:"AiPowerHub",name:"RTX 4090",vram:24,type:"twd",rate:18,tw:true,tags:["train","burst"],note:"台灣機房・可用量小（查核時 4/5）"},
  {prov:"AiPowerHub",name:"A100 80GB",vram:80,type:"twd",rate:45,tw:true,tags:["train","burst"],note:"台灣機房・查核時 8/8 可用"},
@@ -418,7 +420,7 @@ var PROVIDER_TYPES={all:"全部供應商類型",market:"市場制平台",cloud:"
 function providerTypesOf(it){
   if(it.prov==="Modal")return["serverless","free"];
   if(["Beam","Novita AI","SaladCloud"].indexOf(it.prov)>=0)return["serverless"];
-  if(it.prov==="RunPod")return[state.rpTier==="comm"?"market":"cloud"];
+  if(it.prov==="RunPod")return[it.tier==="comm"?"market":"cloud"];
   if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net","Vast.ai"].indexOf(it.prov)>=0)return["market"];
   if(["Lambda","Hyperstack","Verda"].indexOf(it.prov)>=0)return["cloud"];
   if(["GPU Mart","TAKI","戰國策 NSS"].indexOf(it.prov)>=0)return["monthly"];
@@ -431,7 +433,7 @@ function providerTypeTagsHTML(types){
 function jobsOf(it){
   if(it.prov==="Modal")return["B","C","F","G"];
   if(it.prov==="Beam")return["C","F","G"];
-  if(it.prov==="RunPod")return state.rpTier==="comm"?["B","C","E","G"]:["B","C","E","H"];
+  if(it.prov==="RunPod")return it.tier==="comm"?["B","C","E","G"]:["B","C","E","H"];
   if(it.prov==="SaladCloud")return["G","E"];
   if(it.prov==="Novita AI")return["C","E","G"];
   if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net","Vast.ai"].indexOf(it.prov)>=0)return["B","C","E","G"];
@@ -445,7 +447,7 @@ function notFitOf(it){
   if(it.prov==="SaladCloud")return "明確不適合 C 推論 API 與 D Bot 常駐（可中斷）";
   if(it.prov==="Novita AI")return "不適合 D Bot 常駐與 H 長期穩定服務";
   if(["Clore.ai","Akash Network","Theta EdgeCloud","io.net","Vast.ai"].indexOf(it.prov)>=0)return "C 需自負可靠性；不適合 D、H";
-  if(it.prov==="RunPod")return state.rpTier==="comm"?"不適合 D、H（社群主機可靠性較低）":"不適合 G 低價批次（Secure 溢價高）";
+  if(it.prov==="RunPod")return it.tier==="comm"?"不適合 D、H（社群主機可靠性較低）":"不適合 G 低價批次（Secure 溢價高）";
   if(["Lambda","Hyperstack","Verda"].indexOf(it.prov)>=0)return it.risk?"Spot 可中斷，不適合 C、D、H":"不適合 G 低價批次（正規雲價格較高）";
   if(["GPU Mart","TAKI","戰國策 NSS"].indexOf(it.prov)>=0)return "不適合 G 批次彈性（固定月租）";
   if(it.prov==="ZaoSeq 造序"&&!it.tw)return "不適合 H（經濟型為海外／共用）";
@@ -456,7 +458,6 @@ function jobTagsHTML(jobs){
 }
 function hourlyUSD(it){
   if(it.type==="twd")return it.rate/state.rate;
-  if(it.type==="runpod")return state.rpTier==="comm"?it.comm:it.secure;
   return it.rate;
 }
 function isMonthly(it){return it.type==="monthly"||it.type==="monthlyTWD";}
@@ -479,7 +480,7 @@ function rateLabel(it){
   if(it.type==="twd")return "NT$"+it.rate+"/hr"+(it.from?"起":"");
   if(it.type==="usd")return "US$"+it.rate.toFixed(2)+"/hr";
   if(it.type==="modal")return "US$"+it.rate.toFixed(2)+"/hr，扣 $30 點數後實付";
-  return "US$"+hourlyUSD(it).toFixed(2)+"/hr（"+(state.rpTier==="comm"?"Community":"Secure")+"）";
+  return "US$"+hourlyUSD(it).toFixed(2)+"/hr";
 }
 function breakeven(it){
   var best=null;
@@ -545,9 +546,7 @@ pressGroup("presets","data-h",function(v){state.hours=+v;slider.value=v;render()
 pressGroup("purpose","data-p",function(v){state.purpose=v;render();renderFree();});
 pressGroup("providerFilter","data-provider",function(v){
   state.providerType=v;
-  if(v==="market"&&state.rpTier!=="comm")setTier("comm");
-  else if(v==="cloud"&&state.rpTier!=="secure")setTier("secure");
-  else render();
+  render();
 });
 pressGroup("vramFilter","data-v",function(v){state.vramMin=+v;render();});
 document.getElementById("curTWD").addEventListener("click",function(){setCur("TWD");});
@@ -555,17 +554,6 @@ document.getElementById("curUSD").addEventListener("click",function(){setCur("US
 function setCur(c){state.currency=c;
   document.getElementById("curTWD").setAttribute("aria-pressed",c==="TWD"?"true":"false");
   document.getElementById("curUSD").setAttribute("aria-pressed",c==="USD"?"true":"false");render();}
-document.getElementById("rpComm").addEventListener("click",function(){setTier("comm");});
-document.getElementById("rpSecure").addEventListener("click",function(){setTier("secure");});
-function setTier(t){state.rpTier=t;
-  document.getElementById("rpComm").setAttribute("aria-pressed",t==="comm"?"true":"false");
-  document.getElementById("rpSecure").setAttribute("aria-pressed",t==="secure"?"true":"false");
-  if(state.providerType==="market"||state.providerType==="cloud"){
-    state.providerType=t==="comm"?"market":"cloud";
-    Array.prototype.forEach.call(document.querySelectorAll("#providerFilter button"),function(x){
-      x.setAttribute("aria-pressed",x.getAttribute("data-provider")===state.providerType?"true":"false");});
-  }
-  render();}
 document.getElementById("rate").addEventListener("input",function(e){
   var v=parseFloat(e.target.value);if(v>0){state.rate=v;render();}});
 document.getElementById("freeOnly").addEventListener("change",function(e){state.freeOnly=e.target.checked;render();});
